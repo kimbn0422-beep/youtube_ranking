@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 한국 인기 쇼츠 Top 10</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">오늘의 한국 인기 쇼츠 Top 10</h1>
+            <div class="header-controls">
+                <button id="refreshBtn" class="refresh-btn">
+                    <span class="refresh-icon">🔄</span>
+                    새로고침
+                </button>
+                <div class="last-update">
+                    마지막 업데이트: <span id="lastUpdate">-</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div id="loadingState" class="loading-state hidden">
+                <div class="spinner"></div>
+                <p>인기 쇼츠를 불러오는 중...</p>
+            </div>
+
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <h3>오류가 발생했습니다</h3>
+                <p id="errorMessage">데이터를 불러올 수 없습니다.</p>
+                <button id="retryBtn" class="retry-btn">다시 시도</button>
+            </div>
+
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">📺</div>
+                <h3>인기 쇼츠를 찾을 수 없습니다</h3>
+                <p>현재 한국에서 인기 있는 쇼츠를 찾을 수 없습니다.<br>잠시 후 다시 시도해주세요.</p>
+            </div>
+
+            <div id="videoGrid" class="video-grid">
+                <!-- Video cards will be dynamically inserted here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
